@@ -27,7 +27,12 @@ function runExperiment(name: string, results: Result[], inputs: Inputs, fn?: (in
 
     const result: Record<string, any> = {}
     for (const { tag, input } of inputs) {
+        const timer = `${name} :: ${tag}`
+        console.time(timer)
+
         result[tag] = fn(input)
+
+        console.timeEnd(timer)
     }
 
     results.push(result)
