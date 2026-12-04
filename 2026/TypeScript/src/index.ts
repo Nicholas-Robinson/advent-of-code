@@ -39,7 +39,7 @@ function runExperiment(name: string, results: Result[], inputs: Inputs, fn?: (in
 }
 
 function readInput(day: number, parse: ((str: string) => any) | undefined) {
-    return readdirSync(`../input`)
+    return readdirSync(`../../input`)
         .filter(name => name.startsWith(`day${day}`))
         .map(file => {
             const input = read(file, parse)
@@ -53,7 +53,7 @@ function readInput(day: number, parse: ((str: string) => any) | undefined) {
 
 function read(inputFile: string, parse: ((str: string) => any) | undefined) {
     try {
-        const raw = readFileSync(`../input/${inputFile}`).toString()
+        const raw = readFileSync(`../../input/${inputFile}`).toString()
         if (!raw) return undefined
         return parse?.(raw) ?? raw
     } catch {
