@@ -1,8 +1,5 @@
-import { assert } from "./utils.ts"
-
 type Barcode = string
 type Input = Barcode[]
-type Program = (() => string)[]
 
 export function parse(raw: string): Input {
     return raw.split("\n")
